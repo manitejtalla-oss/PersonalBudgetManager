@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Smart Analysis</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="{{ url_for('static', filename='chart.js') }}" defer></script>
+</head>
+<body>
+
+<header>Smart Expense Analysis</header>
+
+<div class="container">
+
+    <!-- DATE PICKER -->
+    <form method="POST" class="date-filter">
+        <input type="date" name="date" required>
+        <button type="submit">Analyze</button>
+    </form>
+
+    <div class="analysis-layout">
+
+        <!-- LEFT STATS -->
+        <div class="stats-section">
+            <div class="stat-box">Salary: ₹{{ salary }}</div>
+            <div class="stat-box">Spent: ₹{{ spent_today }}</div>
+            <div class="stat-box">Remaining: ₹{{ remaining }}</div>
+
+            {% if spent_today > daily_limit %}
+            <div class="warning">
+                ⚠ Overspending! Try reducing food or shopping tomorrow.
+            </div>
+            {% else %}
+            <div class="message success">
+                👍 Good control! You are within budget.
+            </div>
+            {% endif %}
+        </div>
+
+        <!-- RIGHT CHARTS (HORIZONTAL) -->
+        <div class="charts-row">
+            <div class="chart-card">
+                <canvas id="categoryChart"></canvas>
+            </div>
+
+            <div class="chart-card">
+                <canvas id="budgetChart"></canvas>
+            </div>
+
+            <div class="chart-card">
+                <canvas id="lineChart"></canvas>
+            </div>
+        </div>
+
+    </div>
+
+    <a href="/home">← Back</a>
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+    renderCategoryChart(
+        "categoryChart",
+        {{ category_labels|safe }},
+        {{ category_values|safe }}
+    );
+
+    renderBudgetChart(
+        "budgetChart",
+        {{ spent_today }},
+        {{ remaining }}
+    );
+
+    renderLineChart(
+        "lineChart",
+        {{ date_labels|safe }},
+        {{ daily_values|safe }}
+    );
+});
+</script>
+
+</body>
+</html>

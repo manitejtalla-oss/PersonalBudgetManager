@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Expenses by Date</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <style>
+        body { font-family: Arial, sans-serif; background:#f5f7fa; margin:0; padding:0; }
+        .container { max-width:700px; margin:30px auto; padding:20px; background:#fff; border-radius:10px; box-shadow:0 0 10px rgba(0,0,0,0.1);}
+        h2 { text-align:center; color:#333; }
+        form { display:flex; justify-content:center; margin-bottom:20px; }
+        input[type="date"] { padding:8px; font-size:16px; border-radius:5px; border:1px solid #ccc; }
+        button { padding:8px 15px; margin-left:10px; font-size:16px; border-radius:5px; border:none; background-color:#36A2EB; color:white; cursor:pointer; }
+        button:hover { background-color:#2a8ad1; }
+        table { width:100%; border-collapse: collapse; margin-top:15px; }
+        table, th, td { border:1px solid #ddd; }
+        th, td { padding:10px; text-align:left; }
+        th { background-color:#36A2EB; color:white; }
+        tr:nth-child(even) { background-color:#f2f2f2; }
+        h3 { margin-top:15px; text-align:right; color:#333; }
+        .back-btn { display:block; text-align:center; margin-top:20px; }
+        .back-btn button { background-color:#FF6384; }
+        .back-btn button:hover { background-color:#e04f73; }
+        p.no-expense { text-align:center; color:#555; font-style:italic; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Expenses by Date</h2>
+
+    <!-- DATE PICKER FORM -->
+    <form method="POST">
+        <input type="date" name="date" required>
+        <button type="submit">View</button>
+    </form>
+
+    {% if expenses %}
+    <table>
+        <tr>
+            <th>Category</th>
+            <th>Amount (₹)</th>
+            <th>Description</th>
+        </tr>
+        {% for e in expenses %}
+        <tr>
+            <td>{{ e['category'] }}</td>
+            <td>{{ e['amount'] }}</td>
+            <td>{{ e['description'] }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+    <h3>Total: ₹{{ total }}</h3>
+    {% else %}
+    <p class="no-expense">No expenses found for this date.</p>
+    {% endif %}
+
+    <div class="back-btn">
+        <a href="/home"><button>← Back</button></a>
+    </div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Add Expense</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<h2>Add Expense</h2>
+
+<div class="container">
+
+    {% if msg %}
+    <div class="message success">
+        {{ msg }}
+    </div>
+    {% endif %}
+
+    <form method="POST">
+        <input type="date" name="date" required>
+        <input type="text" name="category" placeholder="Category" required>
+        <input type="number" step="0.01" name="amount" placeholder="Amount" required>
+        <input type="text" name="description" placeholder="Description">
+
+        <input type="submit" value="Add Expense">
+    </form>
+
+    <!-- Buttons outside form (important) -->
+    <a href="/view"><button type="button">View Expenses</button></a>
+    <a href="/analysis"><button type="button">Analysis</button></a>
+    <a href="/home"><button type="button">Back</button></a>
+
+</div>
+
+</body>
+</html>

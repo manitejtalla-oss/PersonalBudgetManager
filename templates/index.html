@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Expense Tracker</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<header style="display:flex; justify-content:space-between; align-items:center; padding:10px 20px;">
+    <div>
+        Personal Budget Manager
+    </div>
+    <div>
+        Logged in as: <b>{{ session['user_id'] }}</b>
+        |
+        <a href="/logout"><button>Logout</button></a>
+        <a href="/delete_account" onclick="return confirm('Are you sure you want to delete your account?')">
+    <button style="background:red;">Delete Account</button>
+</a>
+    </div>
+</header>
+
+<div class="container" style="text-align:center;">
+    <h2>Dashboard</h2>
+
+    <div style="display:grid; gap:20px; max-width:300px; margin:auto;">
+        <a href="/salary"><button>Enter Salary</button></a>
+        <a href="/add"><button>Add Expense</button></a>
+        <a href="/view"><button>View Expenses</button></a>
+        <a href="/date"><button>Expenses by Date</button></a>
+        <a href="/analysis"><button>Smart Analysis</button></a>
+    </div>
+</div>
+
+</body>
+</html>

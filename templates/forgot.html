@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Forgot Password</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="container auth-container">
+    <h2>Reset Password</h2>
+
+    {% if step == 1 %}
+        <form method="POST">
+            <label>User ID</label>
+            <input type="text" name="user_id" required>
+            <button type="submit">Next</button>
+        </form>
+
+    {% elif step == 2 %}
+        <form method="POST">
+            <input type="hidden" name="user_id" value="{{ user_id }}">
+
+            <label>{{ question }}</label>
+            <input type="text" name="answer" required>
+
+            <label>New Password</label>
+            <input type="password" name="new_password" required>
+
+            <button type="submit">Reset Password</button>
+        </form>
+    {% endif %}
+
+    {% if msg %}
+        <div class="message error">{{ msg }}</div>
+    {% endif %}
+
+    <a href="/">Back to Login</a>
+</div>
+
+</body>
+</html>

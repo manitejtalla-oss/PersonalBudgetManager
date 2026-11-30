@@ -1,0 +1,325 @@
+/* =========================
+   General Page Styling
+========================= */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+}
+
+/* =========================
+   Header
+========================= */
+header {
+    background: linear-gradient(135deg, #4CAF50, #45a049);
+    color: white;
+    text-align: center;
+    padding: 25px 0;
+    font-size: 28px;
+    font-weight: 700;
+    box-shadow: 0 4px 15px rgba(76, 175, 80, 0.3);
+}
+
+/* =========================
+   Main Container
+========================= */
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 30px auto;
+    background-color: white;
+    padding: 35px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    border-radius: 16px;
+}
+
+/* =========================
+   Titles
+========================= */
+h2 {
+    color: #2c3e50;
+    margin-bottom: 25px;
+    font-size: 24px;
+    border-bottom: 4px solid #4CAF50;
+    padding-bottom: 10px;
+}
+
+/* =========================
+   Form Styling
+========================= */
+form {
+    background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+    padding: 30px;
+    border-radius: 12px;
+    border-left: 6px solid #4CAF50;
+    margin-bottom: 30px;
+}
+
+form label {
+    font-weight: 600;
+    margin-top: 15px;
+    display: block;
+}
+
+form input,
+form select {
+    width: 100%;
+    max-width: 350px;
+    padding: 14px;
+    margin-top: 8px;
+    margin-bottom: 20px;
+    border-radius: 8px;
+    border: 2px solid #e0e6ed;
+    font-size: 16px;
+}
+
+/* =========================
+   Buttons
+========================= */
+button,
+input[type="submit"] {
+    background: linear-gradient(135deg, #4CAF50, #45a049);
+    color: white;
+    border: none;
+    padding: 14px 35px;
+    cursor: pointer;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 600;
+    transition: 0.2s;
+}
+
+button:hover, a:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(0,0,0,0.2);
+}
+
+/* =========================
+   Salary / Budget Stats
+========================= */
+.stat-box {
+    background: linear-gradient(135deg, #fff3cd, #ffeeba);
+    padding: 20px;
+    border-radius: 10px;
+    margin: 15px 0;
+    font-weight: 600;
+    font-size: 18px;
+    color: #856404;
+    border-left: 6px solid #ffc107;
+}
+
+/* Warning */
+.warning {
+    background: linear-gradient(135deg, #f8d7da, #f5c6cb);
+    color: #721c24;
+    padding: 20px;
+    border-radius: 10px;
+    font-weight: 700;
+    margin: 20px 0;
+    border-left: 6px solid #dc3545;
+}
+
+/* =========================
+   ANALYSIS LAYOUT
+========================= */
+.analysis-layout {
+    display: flex;
+    gap: 30px;
+    align-items: flex-start;
+    margin-top: 30px;
+}
+
+/* Left values */
+.stats-section {
+    flex: 2;
+}
+
+/* Right charts - horizontal */
+.charts-section {
+    flex: 1;
+    display: flex;
+    flex-direction: row;
+    gap: 20px;
+    justify-content: space-between;
+}
+
+.chart-card {
+    flex: 1;
+    background: white;
+    border-radius: 14px;
+    padding: 15px;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.12);
+    border: 1px solid #e9ecef;
+    text-align: center;
+}
+
+.chart-title {
+    font-size: 14px;
+    font-weight: 700;
+    margin-bottom: 10px;
+    color: #2c3e50;
+}
+
+.chart-card canvas {
+    width: 100% !important;
+    height: auto !important;
+}
+
+/* =========================
+   Table Styling
+========================= */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 25px;
+}
+
+table th {
+    background: linear-gradient(135deg, #4CAF50, #45a049);
+    color: white;
+    padding: 15px;
+}
+
+table td {
+    padding: 14px;
+    border-bottom: 1px solid #eee;
+}
+
+/* =========================
+   Links
+========================= */
+a {
+    color: #4CAF50;
+    text-decoration: none;
+    font-weight: 600;
+    padding: 10px 22px;
+    border: 2px solid #4CAF50;
+    border-radius: 8px;
+    display: inline-block;
+    margin-top: 20px;
+}
+
+/* =========================
+   Messages
+========================= */
+.message {
+    padding: 18px;
+    margin-bottom: 20px;
+    border-radius: 10px;
+}
+
+.message.success {
+    background: #d4edda;
+    color: #155724;
+}
+
+.message.error {
+    background: #f8d7da;
+    color: #721c24;
+}
+
+/* =========================
+   DATE FILTER
+========================= */
+.date-filter {
+    background: none;
+    border: none;
+    padding: 0;
+    margin: 10px 0 25px 0;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.date-filter input[type="date"] {
+    width: 180px;
+    padding: 8px 10px;
+    margin: 0;
+}
+
+.date-filter button {
+    padding: 8px 18px;
+    font-size: 14px;
+}
+
+/* =========================
+   Responsive
+========================= */
+@media (max-width: 900px) {
+    .analysis-layout {
+        flex-direction: column;
+    }
+
+    .charts-section {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .chart-card {
+        width: 240px;
+    }
+}
+
+@media (max-width: 480px) {
+    header {
+        font-size: 22px;
+    }
+
+    .container {
+        padding: 20px;
+    }
+
+    h2 {
+        font-size: 20px;
+    }
+}
+.charts-row {
+    display: flex;
+    gap: 20px;
+    width: 100%;
+}
+
+.chart-card {
+    flex: 1;
+    height: 260px;
+}
+
+.chart-card canvas {
+    width: 100% !important;
+    height: 100% !important;
+}
+
+
+/* =========================
+   AUTH PAGE STYLING
+========================= */
+
+.auth-container {
+    max-width: 500px;
+    margin: 60px auto;
+    text-align: center;
+}
+
+.auth-container form {
+    max-width: 400px;
+    margin: 0 auto;
+}
+
+.auth-container input {
+    max-width: 100%;
+}
+
+.auth-switch {
+    margin-top: 20px;
+    font-size: 15px;
+}
+
+.auth-switch a {
+    margin-left: 5px;
+}
+
+.auth-container button {
+    width: 100%;
+}

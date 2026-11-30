@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>View Expenses</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<header>
+    All Expenses
+</header>
+
+<div class="container">
+
+<table>
+<tr>
+    <th>ID</th>
+    <th>Date</th>
+    <th>Category</th>
+    <th>Amount</th>
+    <th>Description</th>
+    <th>Action</th>
+</tr>
+
+{% for e in expenses %}
+<tr>
+    <!-- Consecutive ID -->
+    <td>{{ loop.index }}</td>
+    <td>{{ e.date }}</td>
+    <td>{{ e.category }}</td>
+    <td>₹{{ e.amount }}</td>
+    <td>{{ e.description }}</td>
+    <td>
+        <a href="/delete/{{ e.id }}">
+            <button>Delete</button>
+        </a>
+    </td>
+</tr>
+{% endfor %}
+</table>
+
+<h3>Total: ₹{{ total }}</h3>
+
+<a href="/home">
+    <button>Back</button>
+</a>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Login / Register</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<header>
+    Personal Budget Manager
+</header>
+
+<div class="container auth-container">
+
+    {% if mode == "register" %}
+        <h2>Create Account</h2>
+    {% else %}
+        <h2>Login to Your Account</h2>
+    {% endif %}
+
+    {% if msg %}
+        <div class="message error">
+            {{ msg }}
+        </div>
+    {% endif %}
+
+    <form method="POST">
+
+        <label>User ID</label>
+        <input type="text" name="user_id" required>
+
+        <label>Password</label>
+        <input type="password" name="password" required>
+
+        {% if mode == "register" %}
+            <label>Security Question</label>
+            <input type="text" name="security_question" placeholder="e.g. Your pet name?" required>
+
+            <label>Answer</label>
+            <input type="text" name="security_answer" required>
+
+            <button type="submit" name="action" value="register">
+                Register
+            </button>
+        {% else %}
+            <button type="submit" name="action" value="login">
+                Login
+            </button>
+        {% endif %}
+
+    </form>
+
+    <!-- Switch between login & register -->
+    <div class="auth-switch">
+        {% if mode == "register" %}
+            Already have an account?
+            <a href="/?mode=login">Login here</a>
+        {% else %}
+            Don't have an account?
+            <a href="/?mode=register">Register here</a>
+        {% endif %}
+    </div>
+
+    <!-- Forgot password -->
+    {% if mode == "login" %}
+    <div class="auth-switch">
+        <a href="/forgot">Forgot Password?</a>
+    </div>
+    {% endif %}
+
+</div>
+
+</body>
+</html>
